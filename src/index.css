@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --font-editorial: 'Bodoni Moda', Georgia, serif; --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; --canvas: #eef1f5; --editorial: #ebe8e2; --surface: #f9faf7; --card: #fff; --raised: #e3e6ec; --ink: #171717; --ink-soft: #444141; --ink-muted: #55585f; --faint: #737985; --line: rgba(23,23,23,.12); --line-strong: rgba(23,23,23,.22); --accent: #006ea6; --accent-soft: rgba(0,110,166,.10); --accent-border: rgba(0,110,166,.3); --editor-active: rgba(0,110,166,.055); --accent-selection: rgba(0,110,166,.2); --glass: rgba(255,255,255,.78); --shadow: 0 18px 50px rgba(20,28,40,.08); color: var(--ink); background: var(--canvas); }
+:root[data-theme='dark'] { color-scheme: dark; --canvas: #090b10; --editorial: #11141c; --surface: #11141c; --card: #1f1f29; --raised: #282834; --ink: #f5f7f5; --ink-soft: #c7ccd4; --ink-muted: #a2aab6; --faint: #858d9a; --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.23); --accent: #58bcf0; --accent-soft: rgba(88,188,240,.13); --accent-border: rgba(88,188,240,.34); --editor-active: rgba(88,188,240,.08); --accent-selection: rgba(88,188,240,.22); --glass: rgba(24,27,37,.84); --shadow: 0 18px 50px rgba(0,0,0,.28); }
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--canvas); color: var(--ink); transition: background .18s ease, color .18s ease; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--accent-selection); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
