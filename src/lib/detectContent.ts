@@ -43,7 +43,7 @@ function detectCodeLanguage(source: string): DetectedContent | undefined {
   if (!s) return undefined
   const candidates: Array<[string, RegExp, number]> = [
     ['Terraform', /\b(resource|data)\s+"[\w_-]+"\s+"[\w_-]+"\s*\{|\b(terraform|provider|variable|output|locals)\s*\{/i, 12],
-    ['Rust', /\bfn\s+main\s*\(|\b(use|mod|impl|trait|pub|crate)::?\s|\blet\s+mut\b|\bprintln!\s*\(/, 10],
+    ['Rust', /\bfn\s+main\s*\(|\b(use|mod|impl|trait|pub|crate)::?\s|\blet\s+(mut\s+)?\w+\s*=|\bprintln!\s*\(/, 10],
     ['Kotlin', /\bfun\s+main\s*\(|\b(data\s+class|sealed\s+class|object\s+\w+|val\s+\w+\s*=|var\s+\w+\s*=)\b|\bprintln\s*\(/, 9],
     ['Dart', /\bvoid\s+main\s*\(|\bimport\s+['"]dart:|\bWidget\s+build\s*\(|\bStatelessWidget\b|\bStatefulWidget\b/, 10],
     ['Go', /^\s*package\s+\w+\s*$|\bfunc\s+(main|\w+)\s*\(|\bfmt\.(Print|Sprintf|Errorf)/m, 9],
@@ -73,6 +73,8 @@ function detectCodeLanguage(source: string): DetectedContent | undefined {
 
   const codeSignals = [/[{};]\s*$/m.test(s), /=>|\breturn\b|\bnew\s+\w+\s*\(/.test(s), /\b(if|else|for|while|try|catch)\s*\(/.test(s), /\b(true|false|null|undefined)\b/.test(s)].filter(Boolean).length
   if (codeSignals >= 3) return { kind: 'code', language: 'Code', confidence: .6 }
+  if (/^\s*[\w$.[\]]+\s*=\s*[^=]/m.test(s)) return { kind: 'code', language: 'Code', confidence: .58 }
+  if (/^\s*[\w$.]+\s*\([^\n]*\)\s*;?\s*$/m.test(s) && /[();]/.test(s)) return { kind: 'code', language: 'Code', confidence: .55 }
   return undefined
 }
 
