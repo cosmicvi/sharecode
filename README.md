@@ -31,3 +31,9 @@ The tracked root [`changelog.md`](./changelog.md) is the timestamped project sta
 - `npm run build` — TypeScript check and production build
 - `npm run lint` — Oxlint
 - `npm run preview` — preview the production build locally
+
+## GitHub Pages
+
+The `Deploy ShareCode to GitHub Pages` workflow builds the Vite app at the domain root, writes a Pages-compatible `404.html` fallback, and deploys the `dist/` artifact on pushes to `main`. The configured site URL is `https://sharecode.harsh-mishra.me/`.
+
+The repository Pages source is set to **GitHub Actions** and the custom domain is configured in Pages settings. DNS is a CNAME from `sharecode` to `cosmicvi.github.io`; the workflow sets `VITE_BASE_PATH=/` for the custom domain.

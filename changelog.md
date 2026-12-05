@@ -13,6 +13,17 @@ This tracked file is the project status log. Entries use local time (`Asia/Calcu
 - HTML/CSS/JavaScript preview runs in a sandboxed browser frame; it does not execute on a server.
 - Build and lint pass. This is still a local-storage UI prototype; see the incomplete items below.
 
+### Hosting status — 2026-12-05 12:42 +05:30
+
+- Added a GitHub Actions Pages workflow for `https://cosmicvi.github.io/sharecode/`, including a Pages-compatible SPA fallback and the correct Vite base path.
+- **Still required in GitHub account settings:** open `cosmicvi/sharecode` → Settings → Pages and set the source to **GitHub Actions**. The workflow can deploy after that setting is enabled.
+- At that time, the custom-domain setting and Namecheap CNAME were still pending; the workflow's project-path build was a staging configuration.
+
+### Hosting update — 2026-12-05 14:22 +05:30
+
+- GitHub Pages source is set to Actions; `sharecode.harsh-mishra.me` is saved as the custom domain, DNS verification is successful, and HTTPS is enforced (confirmed by the user).
+- Updated the Pages workflow to build with `VITE_BASE_PATH=/` for the custom domain. The first deployment is pending the workflow push/run.
+
 ### Not implemented yet
 
 - Real Google authentication, backend sessions, database persistence, or server-enforced sharing permissions.
@@ -26,7 +37,8 @@ This tracked file is the project status log. Entries use local time (`Asia/Calcu
 1. Implement backend authentication and persistence, then enforce all four access policies on the server.
 2. Build and verify password and approval flows with explicit owner approval and revocation.
 3. Harden browser previews, add security and abuse limits, and verify isolation before public launch.
-4. Investigate title suggestions as an optional client feature:
+4. Verify the first Pages build/deployment and check both the custom-domain home page and direct nested routes.
+5. Investigate title suggestions as an optional client feature:
    - Count Unicode words, not punctuation or symbols; do not load any model until the content has **more than 10 words**.
    - Keep inference and input in the browser. Load the model/runtime on demand, outside the initial bundle, preferably in a worker; cache it only after the user opts in or it is actually requested.
    - No suitable open title-generation model under 10 MB has been selected. Evaluate a task-specific compact model against extractive title heuristics before adding any model download. Require explicit accept/edit; never overwrite the user's title automatically.
