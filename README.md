@@ -23,7 +23,7 @@ The prototype stores sample snippets and the theme in this browser's local stora
 
 See [`docs/implementation-plan.md`](./docs/implementation-plan.md) for the finalized phased plan. The current target is Cloudflare Pages Functions + D1, Google Identity Services, server-enforced access rules, and browser-only previews. Production work must begin with the security and license feasibility gates in that plan.
 
-The root `changelog.md` is a local-only working history and is intentionally ignored by Git, following the portfolio repository convention.
+The tracked root [`changelog.md`](./changelog.md) is the timestamped project status and roadmap: it records what works, what remains incomplete, and what is planned next.
 
 ## Commands
 

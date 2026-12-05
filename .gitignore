@@ -26,5 +26,3 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local project history (mirrors the portfolio repository convention)
-changelog.md
