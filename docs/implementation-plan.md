@@ -11,8 +11,8 @@ ShareCode is a small, browser-first service for creating and sharing source snip
 
 Initial content types:
 
-- Single code snippets with language selection and syntax highlighting.
-- Markdown with a rendered preview (will load images and url previews without any explicit action).
+- Code snippets with automatic content/language detection and syntax highlighting; plain text stays plain text.
+- Markdown shown as a full-page rendered document by default, with a small toggle to reveal source. Raw HTML is disabled.
 - Small HTML/CSS/JavaScript projects that can be previewed in the viewer's browser after an explicit Run action.
 - TypeScript preview only after a client-side transpiler has passed the size and performance budget. It is not executed on the server.
 
@@ -43,9 +43,10 @@ Viewer / owner browser
 ### Frontend
 
 - TypeScript + Vite, deployed as static assets.
-- Use CodeMirror 6 as the initial editor candidate: load only the core and the selected language package when the editor route opens. Keep its UI and theme visually close to the requested Zed experience without using Zed branding.
-- Use the editor's language packages for parsing/highlighting. Load Prettier only when the user requests formatting, and load only the relevant parser. Load Markdown rendering only on Markdown pages.
-- Render Markdown with raw HTML disabled by default. Sanitize any HTML that is deliberately supported; never trust rendered user input.
+- Use CodeMirror 6 as the initial editor candidate: load only the core and the detected language package when the editor route opens. Keep its UI and theme visually close to the requested Zed experience without using Zed branding.
+- Infer content kind and language from the filename and source. Support explicit extension hints plus local source signatures for common languages, including C/C++, Java, Go, Rust, Dart/Flutter, Kotlin, Python, and Terraform/HCL. Show a detected-language badge for code; show no language or preview control for plain text.
+- Load parsers and formatters only when the detected language or user action needs them. Load the Markdown renderer only on Markdown pages.
+- Render Markdown as a full-page reading surface with a compact source toggle. Keep raw HTML disabled and do not auto-load remote images, embeds, or URL previews.
 - Split the public viewer, sign-in/dashboard, editor, formatters, language support, Markdown preview, and preview runner into separate lazy chunks.
 - Keep public read pages usable before the editor bundle loads. Prefer plain text/code fallback over blocking the page on syntax coloring.
 

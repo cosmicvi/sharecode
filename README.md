@@ -15,7 +15,8 @@ The prototype stores sample snippets and the theme in this browser's local stora
 
 - Portfolio-aligned light/dark themes and responsive layouts.
 - Landing page, local sign-in mock, dashboard/search, CodeMirror editor, share settings, viewer, password and approval gates.
-- CodeMirror language support is loaded on demand. HTML, CSS, JavaScript, and escaped Markdown render in a sandboxed iframe with a restrictive CSP; preview execution is local to the browser.
+- Markdown opens as a full-page rendered document with a small source toggle; raw HTML is disabled. HTML/CSS/JavaScript previews run locally in a sandboxed browser frame.
+- Content type and language are inferred from filename extensions and source signatures. The detector covers C/C++, Java, Go, Rust, Dart/Flutter, Kotlin, Python, Terraform/HCL, JS/TS, HTML/CSS, JSON, YAML, SQL, shell, and more. Language parsers are dynamically loaded when needed; plain text has no preview or language control.
 - TypeScript is highlighted in the editor; transpiled TypeScript preview is not implemented.
 
 ## Planned production architecture
