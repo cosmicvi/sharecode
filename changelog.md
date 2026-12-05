@@ -24,6 +24,12 @@ This tracked file is the project status log. Entries use local time (`Asia/Calcu
 - GitHub Pages source is set to Actions; `sharecode.harsh-mishra.me` is saved as the custom domain, DNS verification is successful, and HTTPS is enforced (confirmed by the user).
 - Updated the Pages workflow to build with `VITE_BASE_PATH=/` for the custom domain. The first deployment is pending the workflow push/run.
 
+### First GitHub Pages deployment — 2026-12-05 14:30 +05:30
+
+- Pages workflow run `47501800192` completed successfully for commit `64027c6`.
+- `https://sharecode.harsh-mishra.me/` is live with HTTPS enforced.
+- Checked a direct shared-code route (`/s/welcome`); the app and route render through the Pages fallback.
+
 ### Not implemented yet
 
 - Real Google authentication, backend sessions, database persistence, or server-enforced sharing permissions.
